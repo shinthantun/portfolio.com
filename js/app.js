@@ -1,4 +1,8 @@
 
+window.onerror = function(message, source, lineno, colno, error) {
+  console.error('Error:', message, 'at', source, lineno + ':' + colno);
+};
+
 $(document).ready(function(){
 
 
@@ -8,7 +12,6 @@ $(window).on('load',function(){
 
 $(window).on('scroll',function(){
   var scroll = $(window).scrollTop();
-  console.log(scroll);
   if(scroll >=50){
     $(".sticky").addClass("stickyadd");
   }else{
@@ -18,90 +21,88 @@ $(window).on('scroll',function(){
 
 // progress bars
 
-var waypoint = new Waypoint({
-  element: document.getElementById('experience'),
-  handler: function() {
-
-    var p = document.querySelectorAll('.progress-bar');
-    p[0].setAttribute("style", "width:100%;transition:1s all;");
-    p[1].setAttribute("style", "width:95%;transition:1.5s all;");
-    p[2].setAttribute("style", "width:85%;transition:1.7s all;");
-    p[3].setAttribute("style", "width:99%;transition:2s all;");
-    p[4].setAttribute("style", "width:85%;transition:2.3s all;");
-    p[5].setAttribute("style", "width:95%;transition:2.5s all;");
-
-
-  },
-   offset: '90%'
-});
+var experienceEl = document.getElementById('experience');
+if (experienceEl) {
+  var waypoint = new Waypoint({
+    element: experienceEl,
+    handler: function() {
+      var p = document.querySelectorAll('.progress-bar');
+      var widths = ['100%', '95%', '85%', '99%', '85%', '95%'];
+      var delays = [1, 1.5, 1.7, 2, 2.3, 2.5];
+      for (var i = 0; i < widths.length && i < p.length; i++) {
+        p[i].setAttribute("style", "width:" + widths[i] + ";transition:" + delays[i] + "s all;");
+      }
+    },
+    offset: '90%'
+  });
+}
 
 // adding fadeInUp animation to child of div with class .way-col
-var $child = $('.way-fade-up').children();
-$child.each(function(){
+var $fadeUpChildren = $('.way-fade-up').children();
+$fadeUpChildren.each(function(){
   var self= $(this);
   $(this).waypoint(function(){
     self.addClass('animated fadeInUp');
   },{offset: '90%'});
 });
 
-var $child = $('.way-fade-left').children();
-$child.each(function(){
+var $fadeLeftChildren = $('.way-fade-left').children();
+$fadeLeftChildren.each(function(){
   var self= $(this);
   $(this).waypoint(function(){
     self.addClass('animated fadeInLeft');
   },{offset: '90%'});
 });
 
-var $child = $('.way-fade-right').children();
-$child.each(function(){
+var $fadeRightChildren = $('.way-fade-right').children();
+$fadeRightChildren.each(function(){
   var self= $(this);
   $(this).waypoint(function(){
     self.addClass('animated fadeInRight');
   },{offset: '90%'});
 });
 
-$('.owl-carousel').owlCarousel({
-    loop:true,
-    // margin:10,   // since one item ou can remove it
-    nav:false,
-    // dots:true,
-    autoplay:true,
-    autoplayTimeout:4000,
-    items:1,
-    // animateOut : "fadeOut",
-    animateIn : "fadeInRight"
+try {
+  $('.owl-carousel').owlCarousel({
+      loop:true,
+      nav:false,
+      autoplay:true,
+      autoplayTimeout:4000,
+      items:1,
+      animateIn : "fadeInRight"
+  });
+} catch (e) {
+  console.error('Failed to initialize owl carousel:', e);
+}
 
-});
+try {
+  var filterizd = $('.filter-container').filterizr({
+     animationDuration: .5,
+  });
+} catch (e) {
+  console.error('Failed to initialize filterizr:', e);
+}
 
-
-var filterizd = $('.filter-container').filterizr({
-   animationDuration: .5,
-
-});
-
-// $('.img-loaded').imagesLoaded()
-//   .done( function( instance ) {
-//     var filterizd = $('.filter-container').filterizr({
-//        animationDuration: .5,
-//
-//     });
-//   });
-
-
+try {
   var typed = new Typed(".element", {
-  strings: ["Shin Thant Tun", "a UIUX Designer","a Developer"],
-  smartBackspace: true,
-   typeSpeed: 100,
-   backSpeed: 100,
-   loop: true,
-  loopCount: Infinity,
-  startDelay: 1000
-});
+    strings: ["Shin Thant Tun", "a UIUX Designer","a Developer"],
+    smartBackspace: true,
+    typeSpeed: 100,
+    backSpeed: 100,
+    loop: true,
+    loopCount: Infinity,
+    startDelay: 1000
+  });
+} catch (e) {
+  console.error('Failed to initialize Typed.js:', e);
+}
 
-
-$('a').smoothScroll({
-
-  speed:2000,
-});
+try {
+  $('a').smoothScroll({
+    speed:2000,
+  });
+} catch (e) {
+  console.error('Failed to initialize smooth scroll:', e);
+}
 
 });
