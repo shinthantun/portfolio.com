@@ -1,0 +1,21 @@
+{
+  "name": "portfolio.com",
+  "version": "1.0.0",
+  "main": "index.js",
+  "description": "Shin Thant Tun's portfolio website",
+  "scripts": {
+    "test": "jest",
+    "test:coverage": "jest --coverage"
+  },
+  "jest": {
+    "testEnvironment": "jsdom",
+    "roots": ["<rootDir>/js"]
+  },
+  "keywords": [],
+  "author": "Shin Thant Tun",
+  "license": "ISC",
+  "devDependencies": {
+    "jest": "^30.4.2",
+    "jest-environment-jsdom": "^30.4.1"
+  }
+}
